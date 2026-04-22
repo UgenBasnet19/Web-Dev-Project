@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ugen Basnet | Portfolio</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+
+    <nav>
+        <div class="nav-left">
+            <img src="amon-smirk.png" alt="Ugen Basnet" class="nav-profile-img">
+            <span class="nav-name">Ugen Basnet</span>
+        </div>
+        <div class="nav-right">
+            <a onclick="showMain('#home')">Home</a>
+            <a onclick="showMain('#about')">About</a>
+            <a onclick="showMain('#resume')">Resume</a>
+            <a onclick="showContact()">Contact</a>
+            <button class="theme-toggle" onclick="toggleTheme()">Theme</button>
+        </div>
+    </nav>
+
+    <div id="main-view" class="container center-content">
+        
+        <section id="home" class="hero-section">
+            <h1 class="huge-name">Ugen Basnet</h1>
+            <p id="about" class="summary-text">
+                Motivated recent graduate with a background in game development. Eager to apply my skills and grow within a dynamic organization.
+            </p>
+        </section>
+
+        <section id="resume" class="resume-section">
+            <img src="Resume.jpeg" alt="Ugen Basnet Resume" class="resume-image">
+        </section>
+
+    </div>
+
+    <div id="contact-view" class="container center-content">
+        <header class="contact-header">
+            <div class="clock-box">
+                <h3>Your Local Time</h3>
+                <div id="user-time" class="time-display">--:--:--</div>
+            </div>
+            <div class="clock-box">
+                <h3>Ugen's Time (Nepal)</h3>
+                <div id="ugen-time" class="time-display">--:--:--</div>
+            </div>
+        </header>
+
+        <section style="text-align: center; margin-top: 2rem;">
+            <h2>Contact Ugen</h2>
+            <br>
+            <p style="font-size: 1.2rem; margin-bottom: 1rem;">
+                <strong>Email:</strong> 
+                <a href="https://mail.google.com/mail/u/0/?tab=rm&ogbl#inbox?compose=new" class="contact-link">ugenbasnet666@gmail.com</a>
+            </p>
+            <p style="font-size: 1.2rem; margin-bottom: 1rem;">
+                <strong>Phone:</strong> 
+                <a href="tel:+9779761525588" class="contact-link">+977 9761525588</a>
+            </p>
+            <p style="font-size: 1.2rem; margin-bottom: 2rem;">
+                <strong>Location:</strong> Kathmandu, Nepal, Sanokhokana, Lalitpur
+            </p>
+
+            <div class="social-links" style="font-size: 2rem;">
+                <a href="https://www.instagram.com/darkest_knight_72/" target="_blank" rel="noopener noreferrer" style="margin: 0 15px; color: #E1306C; text-decoration: none;">
+                    <i class="fab fa-instagram"></i>
+                </a>
+                <a href="https://www.linkedin.com/in/ugen-basnet-844128337/" target="_blank" rel="noopener noreferrer" style="margin: 0 15px; color: #0077b5; text-decoration: none;">
+                    <i class="fab fa-linkedin"></i>
+                </a>
+            </div>
+        </section>
+    </div>
+
+    <a href="georio.html" class="georio-icon">
+        <div class="eye"></div>
+        <div class="georio-tooltip">Wanna play Georio?</div>
+    </a>
+
+    <script>
+        function toggleTheme()
+        {
+            document.body.classList.toggle('dark-mode');
+        }
+
+        const mainView = document.getElementById('main-view');
+        const contactView = document.getElementById('contact-view');
+
+        function showMain(hash)
+        {
+            contactView.style.display = 'none';
+            mainView.style.display = 'flex';
+            
+            if(hash)
+            {
+                setTimeout(() => {
+                    const element = document.querySelector(hash);
+                    if(element)
+                    {
+                        const topPos = element.getBoundingClientRect().top + window.scrollY - 100; 
+                        window.scrollTo({ top: topPos, behavior: 'smooth' });
+                    }
+                }, 50);
+            }
+            else
+            {
+                window.scrollTo({ top: 0, behavior: 'smooth' });
+            }
+        }
+
+        function showContact()
+        {
+            mainView.style.display = 'none';
+            contactView.style.display = 'flex';
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        function updateClocks()
+        {
+            const now = new Date();
+
+            document.getElementById('user-time').innerText = now.toLocaleTimeString();
+
+            const nepalTime = new Date(now.toLocaleString("en-US", {timeZone: "Asia/Kathmandu"}));
+            document.getElementById('ugen-time').innerText = nepalTime.toLocaleTimeString();
+        }
+
+        setInterval(updateClocks, 1000);
+        updateClocks(); 
+    </script>
+</body>
+</html>
